@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction | ML Project</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#4facfe,#00f2fe);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+
+        .container{
+            width:480px;
+            background:#fff;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,.2);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:8px;
+        }
+
+        p{
+            text-align:center;
+            color:#666;
+            margin-bottom:20px;
+        }
+
+        label{
+            font-weight:bold;
+            display:block;
+            margin-top:12px;
+        }
+
+        input[type=text]{
+            width:100%;
+            padding:12px;
+            margin-top:6px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            font-size:15px;
+        }
+
+        input[type=text]:focus{
+            outline:none;
+            border-color:#4facfe;
+        }
+
+        input[type=submit]{
+            width:100%;
+            margin-top:20px;
+            padding:13px;
+            border:none;
+            border-radius:8px;
+            background:#007BFF;
+            color:white;
+            font-size:17px;
+            cursor:pointer;
+        }
+
+        input[type=submit]:hover{
+            background:#0056b3;
+        }
+
+        .result{
+            margin-top:20px;
+            background:#e8f5e9;
+            border-left:5px solid #28a745;
+            padding:15px;
+            border-radius:8px;
+            text-align:center;
+        }
+
+        .price{
+            font-size:30px;
+            font-weight:bold;
+            color:#1b5e20;
+            margin-top:10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🏠 House Price Prediction</h2>
+<p>Predict House Prices using Machine Learning</p>
+
+<form action="/predict" method="post">
+
+<label>Median Income</label>
+<input type="text" name="MedInc" placeholder="Enter Median Income" required>
+
+<label>House Age</label>
+<input type="text" name="HouseAge" placeholder="Enter House Age" required>
+
+<label>Average Rooms</label>
+<input type="text" name="AveRooms" placeholder="Enter Average Rooms" required>
+
+<label>Average Bedrooms</label>
+<input type="text" name="AveBedrms" placeholder="Enter Average Bedrooms" required>
+
+<label>Population</label>
+<input type="text" name="Population" placeholder="Enter Population" required>
+
+<label>Average Occupancy</label>
+<input type="text" name="AveOccup" placeholder="Enter Average Occupancy" required>
+
+<label>Latitude</label>
+<input type="text" name="Latitude" placeholder="Enter Latitude" required>
+
+<label>Longitude</label>
+<input type="text" name="Longitude" placeholder="Enter Longitude" required>
+
+<input type="submit" value="🔍 Predict Price">
+
+</form>
+
+{% if prediction %}
+<div class="result">
+<h3>Predicted House Price</h3>
+<div class="price">₹ {{ prediction }}</div>
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
